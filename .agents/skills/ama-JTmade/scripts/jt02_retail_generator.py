@@ -1345,6 +1345,19 @@ def write_results_to_workbook(cfg: dict, jt00_rows: list, jt01_rows: list, jt02_
     wb.save(target_xlsx)
     wb.close()
     print(f"[SUCCESS] Workbook disimpan ke {target_xlsx} ({last_dtl_row:,d} baris trx_DTL, {time.time()-t0:.1f}s).")
+
+    # Jalankan validator standar /ama (OpenXML + Excel COM xlNormalLoad + Native Resave)
+    validator_py = os.path.normpath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ama", "scripts", "validate_excel_integrity.py")
+    )
+    if os.path.exists(validator_py):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("validate_excel_integrity", validator_py)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        ok_xlsx = mod.validate_workbook(target_xlsx, resave_native=True)
+        assert ok_xlsx, f"Validasi integritas Excel gagal pada {target_xlsx}!"
+
     return target_xlsx
 
 

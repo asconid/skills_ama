@@ -2,12 +2,12 @@
 name: ama-help
 description: Panduan bantuan navigasi komprehensif, daftar seluruh slash command / trigger AMA, contoh prompt penggunaan, dan kapabilitas konsultasi akuntansi pajak.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
-# AMA - Pusat Bantuan & Direktori Perintah (v1.2.0)
+# AMA - Pusat Bantuan & Direktori Perintah (v1.3.0)
 
-**Versi:** 1.2.0 (Format: [Nomor Release].[Major Update].[Minor Update])
+**Versi:** 1.3.0 (Format: [Nomor Release].[Major Update].[Minor Update])
 
 Panduan lengkap penggunaan AMA (Asisten Manajemen & Akuntan Pajak Indonesia) untuk membantu Wajib Pajak Orang Pribadi dan Badan menavigasi konsultasi akuntansi dan perpajakan.
 
@@ -26,7 +26,7 @@ Gunakan perintah di bawah ini sesuai topik spesifik yang ingin Anda konsultasika
 | **`/ama-badan`** | **PPh Badan & Rekonsiliasi Fiskal** | `"/ama-badan omzet kami 12 Miliar laba 1,5 M, hitung fasilitas Pasal 31E"` |
 | **`/ama-potput`** | **Withholding Tax (PPh 22, 23, 26, Final 4(2))** | `"/ama-potput sewa kantor 100 jt dan jasa konsultan 20 jt, berapa potongannya?"` |
 | **`/ama-ppn`** | **PPN & e-Faktur Coretax** | `"/ama-ppn bagaimana perlakuan pajak masukan jika faktur diterbitkan terlambat?"` |
-| **`/ama-JTmade`** | **Generator Penjualan Ritel `JT02` & Cacah `_CCH`** | `"/ama-JTmade cacah pembelian grosir ke _CCH lalu generate penjualan ritel JT02 dari JT00 & JT01 sesuai SPT PPN"` |
+| **`/ama-JTmade`** | **Generator Ritel `JT02`, `_CCH`, `DataJual` Admin & `LapINV` Harian** | `"/ama-JTmade generate penjualan ritel JT02, laporan harian admin DataJual, dan lampiran invoice bulanan LapINV"` |
 | **`/ama-umkm`** | **Skema Khusus UMKM PP 55/2022** | `"/ama-umkm omzet tahunan saya 900 jt, bagaimana perhitungan PPh Final 0,5%?"` |
 | **`/ama-review`** | **Audit Kepatuhan, Ekualisasi & SP2DK** | `"/ama-review kami menerima SP2DK atas selisih omzet SPT Badan vs SPT PPN"` |
 | **`/ama-klien`** | **Manajemen Klien & Tax Advisory Memo** | `"/ama-klien buatkan Tax Advisory Memo untuk klien PT Maju terkait fasilitas Pasal 31E"` |

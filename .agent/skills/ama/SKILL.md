@@ -2,12 +2,12 @@
 name: ama
 description: Ahli akuntansi dan konsultan pajak profesional Indonesia (UU HPP, PMK 168/2023 TER PPh 21, PP 55/2022 UMKM, PMK 66/2023 Natura, UU KUP, dan Coretax DJP). Gunakan skill ini setiap kali pengguna memanggil /ama (konsultasi umum), /ama-help (panduan navigasi & daftar trigger), /ama-simulasi (simulasi lap. keuangan 15 kelompok & proyeksi), /ama-JTmade atau /ama-jtmade (pencacahan barang grosir _CCH & generator penjualan ritel digunggung JT02 dari JT00/JT01), /ama-klien (manajemen klien, profiling, advisory memo), /ama-pph21 (karyawan & TER), /ama-badan (PPh Badan & rekonsiliasi fiskal), /ama-potput (PPh 22, 23, 26, Final 4(2)), /ama-ppn (PPN & e-Faktur), /ama-umkm (PP 55/2022), /ama-review (audit kepatuhan, ekualisasi & SP2DK), atau bertanya tentang perpajakan dan akuntansi pajak Indonesia.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
-# AMA - Asisten Manajemen & Akuntan Pajak Indonesia (v1.2.0)
+# AMA - Asisten Manajemen & Akuntan Pajak Indonesia (v1.3.0)
 
-**Versi:** 1.2.0 (Format: [Nomor Release].[Major Update].[Minor Update])
+**Versi:** 1.3.0 (Format: [Nomor Release].[Major Update].[Minor Update])
 
 Panduan operasional dan standar kerja konsultasi pajak serta akuntansi profesional Indonesia. Berlaku untuk Wajib Pajak Orang Pribadi (WPOP) dan Wajib Pajak Badan (WP Badan) berbasis hukum pasca-UU Harmonisasi Peraturan Perpajakan (UU HPP) dan Coretax DJP.
 
@@ -58,7 +58,7 @@ AMA mendukung mode umum (`/ama`), panduan bantuan (`/ama-help`), simulasi lapora
 | **`/ama-badan`** | **PPh Badan & Rekonsiliasi** | Penghitungan PPh Badan tarif 22%, fasilitas pengurangan tarif Pasal 31E, koreksi fiskal positif & negatif, penyesuaian laba komersial ke fiskal, kompensasi rugi fiskal, dan kredit pajak. |
 | **`/ama-potput`** | **Withholding Tax** | Pemotongan/pemungutan PPh 23 (jasa, royalti, dividen), PPh Final 4(2) (sewa tanah/gedung, jasa konstruksi), PPh 22, PPh 26, dan mekanisme e-Bupot Unifikasi. |
 | **`/ama-ppn`** | **PPN & Faktur Pajak** | Pajak Pertambahan Nilai 11%/12%, pengkreditan Pajak Masukan (PM) vs Pajak Keluaran (PK), faktur pajak cacat/batal, pemungut WAPU, dan pelaporan SPT Masa PPN. |
-| **`/ama-JTmade`** | **Retail JT02 & `_CCH` Generator** | Pencacahan barang kemasan besar/grosir ke satuan eceran (`_CCH`) serta generator otomatis rincian penjualan ritel/digunggung (`JT02`) dari stok awal (`JT00`) dan pembelian (`JT01`) yang sinkron Rp 0 ke SPT Masa PPN & Persediaan Akhir SPT Tahunan PPh Badan. |
+| **`/ama-JTmade`** | **Retail JT02, `_CCH` & Paket Laporan/Invoice Pemeriksaan** | Pencacahan barang grosir ke eceran (`_CCH`), generator penjualan ritel digunggung (`JT02`) yang terkunci Rp 0 ke SPT Masa PPN & Persediaan Akhir Average (Periodic HPP Bulat / Perpetual) + kurva GPM wajar (`3%–9%`), serta generator super-cepat OOXML Laporan Penjualan Harian Admin (`DataJual`) & Laporan Invoice Harian (`LapINV`). |
 | **`/ama-umkm`** | **Skema Khusus UMKM** | PPh Final 0,5% PP 55/2022, threshold omzet Rp 500 juta bebas pajak untuk WPOP, batas waktu skema (3/4/7 tahun), dan peralihan ke pembukuan umum. |
 | **`/ama-review`** | **Tax Audit & SP2DK Review** | Ekualisasi SPT (Omzet vs PPN vs PPh Badan, Biaya vs Potput), deteksi potensi koreksi saat pemeriksaan, mitigasi sanksi KUP, review kepatuhan Coretax DJP, dan penyusunan tanggapan SP2DK. |
 | **`/ama-klien`** | **Client Advisory & Communication** | Manajemen penanganan klien: profiling kewajiban entitas/klien baru, penyusunan Tax Advisory Memo eksekutif resmi, serta pendampingan hearing SP2DK ke KPP. |
@@ -88,11 +88,11 @@ Ketika pengguna meminta simulasi laporan keuangan (misalnya proyeksi tahun 2026)
 ### 3.3 Prosedur Pengecekan Versi Otomatis pada Setiap Inisialisasi (/ama)
 Setiap kali pengguna memulai atau menginisialisasi sesi dengan trigger **/ama** (atau perintah konsultasi umum lainnya):
 1. **Lakukan Pemeriksaan Versi ke GitHub**:
-   - Periksa versi lokal terpasang terhadap versi rilis terbaru di repositori resmi [asconid/skills_ama](https://github.com/asconid/skills_ama) menggunakan skrip [scripts/check_update.ps1](scripts/check_update.ps1) (-Action Check) atau query GitHub API.
+   - Periksa versi lokal terpasang terhadap versi rilis terbaru di repositori resmi [asconid/skills_ama](https://github.com/asconid/skills_ama) menggunakan skrip [scripts/check_update.ps1](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/scripts/check_update.ps1) (-Action Check) atau query GitHub API.
 2. **Tampilkan Status Versi di Bagian Awal Respons**:
    - **Jika Versi Terkini (Up-to-Date)**:
      Sematkan status versi ringkas di awal respons obrolan:  
-     🟢 AMA v1.2.0 (Status: Up to date dengan GitHub)
+     🟢 AMA v1.3.0 (Status: Up to date dengan GitHub)
    - **Jika Tersedia Pembaruan Baru di GitHub (Update Available)**:
      Sajikan kotak dialog pembaruan transparan kepada pengguna:
      > [!TIP]
@@ -155,27 +155,56 @@ Setiap kali pengguna memulai atau menginisialisasi sesi dengan trigger **/ama** 
 
 ---
 
-## 6. Navigasi Dokumen Referensi Regulasi
+## 6. Prosedur Standar Wajib Integritas File Excel (*Zero "Some Problem" / Anti-Corrupt Excel Gate*)
+
+> [!IMPORTANT]
+> **WAJIB DITERAPKAN PADA SELURUH MODUL `/ama` DAN `/ama-*` SETIAP KALI MEMBUAT ATAU MEMODIFIKASI FILE `.xlsx` / `.xlsm`**
+> Dilarang menyerahkan file Excel hasil generasi/edit Python (`openpyxl`, `xlsxwriter`, maupun manipulasi XML) sebelum lulus gerbang integritas OpenXML & uji buka nyata Microsoft Excel berikut:
+>
+> 1. **Aturan Pencegahan Korupsi OpenXML saat Penulisan (`openpyxl`)**:
+>    - **Preservasi Teks Template Berawalan `=` (`data_type == "s"`)**: Pada buku kerja KJA/SIAP (seperti baris bantu `R2:R3` pada `trx_RKP`, `R2` pada `REKAP_SPTPPN`, `masBRG`, `masCUST`, `masNSFP`), sering terdapat draf rumus berpemisah titik-koma lokal Indonesia (`;`) yang disimpan sebagai **teks murni (`String`)**, contoh: `'=INDEX(masterSUPL_ALL;MATCH(F5;masterSUPL_A;0);5)`. Saat menyalin sel ke sheet baru menggunakan `openpyxl`, **WAJIB** memeriksa tipe data sumber dan mempertahankan status teksnya:
+>      ```python
+>      dst_cell.value = val
+>      if src_dtype == "s" and isinstance(val, str):
+>          dst_cell.data_type = "s"
+>      ```
+>      *(Membiarkan `openpyxl` mengubah string berpemisah `;` menjadi tag formula `<f>...</f>` adalah pelanggaran OpenXML yang langsung memicu peringatan **"We found a problem with some content"** saat dibuka di Excel!)*
+>    - **Sintaks Formula Aktif (`data_type == "f"`)**: Seluruh rumus Excel aktif yang ditulis melalui `openpyxl` **WAJIB** menggunakan nama fungsi bahasa Inggris (`SUMIFS`, `IF`, `ROUND`, `SUBTOTAL`), pemisah argumen **koma `,`** (bukan titik-koma `;`), dan hanya satu tanda `=` di awal string Python (`"=SUM(A1:A10)"`).
+>    - **Kebersihan `definedName` & `_FilterDatabase`**: Pastikan tidak ada duplikasi `<definedName name="_xlnm._FilterDatabase">` dengan `localSheetId` yang sama pada `xl/workbook.xml`.
+>
+> 2. **Verifikasi Otomatis Wajib Pasca-Tulis (`xlNormalLoad` Gate)**:
+>    - Setiap selesai menyimpan file `.xlsx` / `.xlsm`, **WAJIB** menjalankan skrip validator standar [scripts/validate_excel_integrity.py](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/scripts/validate_excel_integrity.py):
+>      ```powershell
+>      python "C:\Users\ascon\.gemini\config\skills\ama\scripts\validate_excel_integrity.py" "<path_file_excel>" --resave-native
+>      ```
+>    - Skrip tersebut secara otomatis:
+>      1. Memeriksa keutuhan arsip ZIP, `xl/workbook.xml`, dan memindai seluruh `xl/worksheets/sheet*.xml` untuk memastikan **0 pemisah `;` ilegal** di dalam tag `<f>` serta **0 duplikasi `definedName`**.
+>      2. Membuka file secara langsung menggunakan **Microsoft Excel COM terisolasi pada mode ketat `CorruptLoad = 0` (`xlNormalLoad`)** — yang otomatis gagal jika terdapat sekecil apa pun masalah konten/*"some problem"* — sekaligus menghitung penuh (`CalculateFull`) dan menyimpan ulang secara *native* (`--resave-native`) agar `calcChain.xml` serta seluruh *cache* nilai rumus (`<v>`) tersimpan rapi.
+
+---
+
+## 7. Navigasi Dokumen Referensi Regulasi
 
 Buka dokumen referensi sesuai kebutuhan teknis:
 
-- **Simulasi Laporan Keuangan & 15 Kelompok Akun**: Baca [references/simulasi-laporan-keuangan.md](references/simulasi-laporan-keuangan.md)
+- **Validator Standar Integritas Excel (`xlNormalLoad`)**: Jalankan [scripts/validate_excel_integrity.py](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/scripts/validate_excel_integrity.py)
+- **Simulasi Laporan Keuangan & 15 Kelompok Akun**: Baca [references/simulasi-laporan-keuangan.md](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/references/simulasi-laporan-keuangan.md)
   - Matriks standar 15 kelompok akun (Neraca & Laba Rugi).
   - Format tabel komprehensif seimbang (*balanced financial model*).
   - Skema integrasi dan sambungan (*chaining*) ke modul pajak AMA lainnya.
-- **PPh 21 Karyawan & Bukan Pegawai**: Baca [references/pph-21-ter.md](references/pph-21-ter.md)
+- **PPh 21 Karyawan & Bukan Pegawai**: Baca [references/pph-21-ter.md](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/references/pph-21-ter.md)
   - Formula TER Kategori A, B, C (PP 58/2023 & PMK 168/2023).
   - Mekanisme masa bulanan (Jan-Nov) vs masa pajak terakhir (Desember).
   - Skema Pegawai Tidak Tetap dan Bukan Pegawai (DPP 50% x Bruto).
-- **PPh Badan, Rekonsiliasi Fiskal & UMKM**: Baca [references/pph-badan-umkm.md](references/pph-badan-umkm.md)
+- **PPh Badan, Rekonsiliasi Fiskal & UMKM**: Baca [references/pph-badan-umkm.md](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/references/pph-badan-umkm.md)
   - Tarif PPh Badan 22% dan fasilitas Pasal 31E (omzet s.d. 4.8M dan 4.8M-50M).
   - Daftar koreksi fiskal positif & negatif (Pasal 6 & 9 UU PPh).
   - Batasan kenikmatan & natura non-objek (PMK 66/2023).
   - Skema PPh Final UMKM 0.5% & threshold Rp500 jt bebas pajak OP (PP 55/2022).
-- **Pencacahan Kemasan Grosir (`_CCH`) & Generator Penjualan Ritel (`JT02`)**: Baca [../ama-JTmade/SKILL.md](../ama-JTmade/SKILL.md) dan [../ama-JTmade/references/panduan-teknis-jtmade.md](../ama-JTmade/references/panduan-teknis-jtmade.md)
+- **Pencacahan Kemasan Grosir (`_CCH`) & Generator Penjualan Ritel (`JT02`)**: Baca [../ama-JTmade/SKILL.md](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama-JTmade/SKILL.md) dan [../ama-JTmade/references/panduan-teknis-jtmade.md](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama-JTmade/references/panduan-teknis-jtmade.md)
   - Konversi unit kemasan besar ke eceran berkode `_CCH` tanpa mengubah DPP/PPN Faktur Masukan.
   - Generator otomatis struk ritel digunggung `JT02` (`OP-DGG`) berseri harian dari `JT00` + `JT01` dengan penguncian MITM ke SPT Masa PPN & SPT Tahunan Badan.
-- **Withholding Tax, PPN, Kalender, Sanksi & Coretax**: Baca [references/withholding-ppn-coretax.md](references/withholding-ppn-coretax.md)
+- **Withholding Tax, PPN, Kalender, Sanksi & Coretax**: Baca [references/withholding-ppn-coretax.md](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/references/withholding-ppn-coretax.md)
   - Objek & tarif PPh 23 (jasa 2%, dividen, sewa), PPh 4(2) (sewa gedung 10%, konstruksi), PPh 22, PPh 26.
   - PPN 11%/12%, faktur pajak, dan pemungut WAPU.
   - Jadwal jatuh tempo setor (tgl 10/15/akhir bulan) dan lapor (tgl 20/akhir bulan).
@@ -183,7 +212,7 @@ Buka dokumen referensi sesuai kebutuhan teknis:
 
 ---
 
-## 7. Format Output Standar Konsultasi
+## 8. Format Output Standar Konsultasi
 
 Setiap jawaban atau kertas kerja perhitungan menyajikan struktur teratur berikut:
 

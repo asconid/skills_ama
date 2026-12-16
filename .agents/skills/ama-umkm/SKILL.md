@@ -2,12 +2,12 @@
 name: ama-umkm
 description: Spesialis skema UMKM PP 55/2022: PPh Final 0,5%, threshold omzet Rp 500 juta bebas pajak untuk WPOP, batasan jangka waktu fasilitas, dan komparasi dengan tarif umum.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
-# AMA - Skema Khusus Pajak UMKM (PP 55/2022) (v1.2.0)
+# AMA - Skema Khusus Pajak UMKM (PP 55/2022) (v1.3.0)
 
-**Versi:** 1.2.0 (Format: [Nomor Release].[Major Update].[Minor Update])
+**Versi:** 1.3.0 (Format: [Nomor Release].[Major Update].[Minor Update])
 
 Modul spesialisasi perpajakan pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) berdasarkan Peraturan Pemerintah No. 55 Tahun 2022.
 
@@ -36,5 +36,5 @@ Modul spesialisasi perpajakan pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) ber
 ---
 
 ## 3. Referensi Dokumen
-- Baca detail skema UMKM di [references/pph-badan-umkm.md](../ama/references/pph-badan-umkm.md)
+- Baca detail skema UMKM di [references/pph-badan-umkm.md](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/references/pph-badan-umkm.md)
 

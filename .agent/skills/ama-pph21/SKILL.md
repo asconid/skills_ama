@@ -2,12 +2,12 @@
 name: ama-pph21
 description: Spesialis perhitungan PPh 21 TER (Kategori A, B, C PP 58/2023 & PMK 168/2023), masa Desember, pegawai tetap, bukan pegawai/freelancer, natura PMK 66/2023, THR & bonus.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
-# AMA - PPh Pasal 21 & Ketenagakerjaan (v1.2.0)
+# AMA - PPh Pasal 21 & Ketenagakerjaan (v1.3.0)
 
-**Versi:** 1.2.0 (Format: [Nomor Release].[Major Update].[Minor Update])
+**Versi:** 1.3.0 (Format: [Nomor Release].[Major Update].[Minor Update])
 
 Modul spesialisasi komputasi dan kepatuhan PPh Pasal 21 berdasarkan PP 58/2023, PMK 168/2023 (Tarif Efektif Rata-Rata / TER), dan aturan natura PMK 66/2023.
 
@@ -44,5 +44,5 @@ Modul spesialisasi komputasi dan kepatuhan PPh Pasal 21 berdasarkan PP 58/2023, 
 ---
 
 ## 4. Referensi Dokumen
-- Baca tabel detail tarif TER dan skema perhitungan di [references/pph-21-ter.md](../ama/references/pph-21-ter.md)
+- Baca tabel detail tarif TER dan skema perhitungan di [references/pph-21-ter.md](file:///d:/Project/Skills%20AI%20ASCON/.agent/skills/ama/references/pph-21-ter.md)
 

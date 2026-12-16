@@ -188,6 +188,17 @@ def apply_cch_split(
     wb.close()
     print(f"[SUCCESS] Pencacahan _CCH selesai diterapkan langsung ke '{sheet_name}' pada {db_xlsx}.")
 
+    validator_py = os.path.normpath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ama", "scripts", "validate_excel_integrity.py")
+    )
+    if os.path.exists(validator_py):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("validate_excel_integrity", validator_py)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        ok_xlsx = mod.validate_workbook(db_xlsx, resave_native=True)
+        assert ok_xlsx, f"Validasi integritas Excel gagal pada {db_xlsx}!"
+
 
 def main():
     parser = argparse.ArgumentParser(description="AMA-JTmade: Pencacahan Barang Kemasan Besar ke _CCH")
